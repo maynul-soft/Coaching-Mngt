@@ -25,14 +25,10 @@ class _ExamListScreenState extends State<ExamListScreen> {
     fetchExamListData();
   }
 
-  bool isLoading = false;
-
   Future<void> fetchExamListData() async {
-    isLoading = true;
-    setState(() {});
+
     await examController.getExamListData();
-    isLoading = false;
-    setState(() {});
+
   }
 
   subText(String text){
@@ -123,7 +119,7 @@ class _ExamListScreenState extends State<ExamListScreen> {
   Widget buildTableSection() {
     return GetBuilder<ExamController>(builder: (context) {
       return Visibility(
-        visible: isLoading == false,
+        visible: examController.isLoading == false,
         replacement: const Padding(
           padding: EdgeInsets.only(top: 250),
           child: Center(child: CircularProgressIndicator()),

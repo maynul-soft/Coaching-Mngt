@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-
 import 'package:logger/logger.dart';
 import '../../../../common/controller/auth_controller.dart';
 import '../../../../common/data/network/network_client.dart';
