@@ -23,14 +23,8 @@ class _UpcomingExamScreenState extends State<UpcomingExamScreen> {
     fetchExamData();
   }
 
-  bool isLoading = false;
-
   Future<void> fetchExamData() async {
-    isLoading = true;
-    setState(() {});
     await upcomingExamController.getUpcomingExamData();
-    isLoading = false;
-    setState(() {});
   }
 
   @override
@@ -63,81 +57,85 @@ class _UpcomingExamScreenState extends State<UpcomingExamScreen> {
   }
 
   Widget buildTableSection() {
-    return Visibility(
-      visible: isLoading == false,
-      replacement: const Padding(
-        padding: EdgeInsets.only(top: 250),
-        child: Center(child: CircularProgressIndicator()),
-      ),
-      child: Visibility(
-        visible: upcomingExamController.upcomingExamList.isNotEmpty,
-        replacement: Center(child: const Text(AppTexts.noDataFound)),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal, // horizontal scroll enable korbe
-          child: Table(
-            columnWidths: const {
-              0: IntrinsicColumnWidth(),
-              1: IntrinsicColumnWidth(),
-              2: IntrinsicColumnWidth(),
-              3: IntrinsicColumnWidth(),
-            },
-            border: TableBorder.all(),
-            children: [
-              const TableRow(children: [
-                Padding(
-                  padding: EdgeInsets.all(5),
-                  child: Center(child: Text('Sl')),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(10),
-                  child: Center(child: Text('Exam name')),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(10),
-                  child: Center(child: Text('Course name')),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(10),
-                  child: Center(child: Text('Date')),
-                ),
-                // Padding(
-                //   padding: EdgeInsets.all(10),
-                //   child: Text('Date'),
-                // ),
-              ]),
-              ...upcomingExamController.upcomingExamList
-                  .asMap()
-                  .entries
-                  .map((e) {
-                int index = e.key + 1;
-                var value = e.value;
-                return TableRow(children: [
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(index.toString()),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(value.name),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(value.course),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(value.date),
-                  ),
-                  // Padding(
-                  //   padding: EdgeInsets.all(10),
-                  //   child: Text('Date'),
-                  // ),
-                ]);
-              })
-            ],
+    return GetBuilder<UpcomingExamController>(
+      builder: (controller) {
+        return Visibility(
+          visible: controller.isLoading == false,
+          replacement: const Padding(
+            padding: EdgeInsets.only(top: 250),
+            child: Center(child: CircularProgressIndicator()),
           ),
-        ),
-      ),
+          child: Visibility(
+            visible: upcomingExamController.upcomingExamList.isNotEmpty,
+            replacement: const Center(child: const Text(AppTexts.noDataFound)),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal, // horizontal scroll enable korbe
+              child: Table(
+                columnWidths: const {
+                  0: IntrinsicColumnWidth(),
+                  1: IntrinsicColumnWidth(),
+                  2: IntrinsicColumnWidth(),
+                  3: IntrinsicColumnWidth(),
+                },
+                border: TableBorder.all(),
+                children: [
+                  const TableRow(children: [
+                    Padding(
+                      padding: EdgeInsets.all(5),
+                      child: Center(child: Text('Sl')),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(10),
+                      child: Center(child: Text('Exam name')),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(10),
+                      child: Center(child: Text('Course name')),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(10),
+                      child: Center(child: Text('Date')),
+                    ),
+                    // Padding(
+                    //   padding: EdgeInsets.all(10),
+                    //   child: Text('Date'),
+                    // ),
+                  ]),
+                  ...upcomingExamController.upcomingExamList
+                      .asMap()
+                      .entries
+                      .map((e) {
+                    int index = e.key + 1;
+                    var value = e.value;
+                    return TableRow(children: [
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(index.toString()),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(value.name),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(value.course),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(value.date),
+                      ),
+                      // Padding(
+                      //   padding: EdgeInsets.all(10),
+                      //   child: Text('Date'),
+                      // ),
+                    ]);
+                  })
+                ],
+              ),
+            ),
+          ),
+        );
+      }
     );
   }
 }
