@@ -14,7 +14,7 @@ class ResultScreen extends StatefulWidget {
 }
 
 class _ResultScreenState extends State<ResultScreen> {
-  final ResultController resultContrller = Get.find<ResultController>();
+  final ResultController resultController = Get.find<ResultController>();
 
   final TextEditingController searchBoxTEController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -25,14 +25,9 @@ class _ResultScreenState extends State<ResultScreen> {
     fetchExamListData();
   }
 
-  bool isLoading = false;
 
   Future<void> fetchExamListData() async {
-    isLoading = true;
-    setState(() {});
-    await resultContrller.getResultListData();
-    isLoading = false;
-    setState(() {});
+    await resultController.getResultListData();
   }
 
   @override
@@ -82,7 +77,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         child: TextFormField(
                           controller: searchBoxTEController,
                           onChanged: (value) {
-                            resultContrller.onChange(value);
+                            resultController.onChange(value);
                           },
                           decoration: const InputDecoration(
                               disabledBorder: OutlineInputBorder(
@@ -101,7 +96,7 @@ class _ResultScreenState extends State<ResultScreen> {
                           borderRadius: BorderRadius.circular(10)),
                       child: IconButton(
                           onPressed: () {
-                            resultContrller
+                            resultController
                                 .filterData(searchBoxTEController.text);
                           },
                           icon: const Icon(
@@ -114,15 +109,15 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 
   Widget buildTableSection() {
-    return GetBuilder<ResultController>(builder: (context) {
+    return GetBuilder<ResultController>(builder: (controller) {
       return Visibility(
-        visible: isLoading == false,
+        visible: controller.isLoading == false,
         replacement: const Padding(
           padding: EdgeInsets.only(top: 250),
           child: Center(child: CircularProgressIndicator()),
         ),
         child: Visibility(
-          visible: resultContrller.filteredList.isNotEmpty,
+          visible: resultController.filteredList.isNotEmpty,
           replacement: const Padding(
             padding: EdgeInsets.only(top: 250),
             child: Center(child: Text(AppTexts.noDataFound)),
@@ -175,7 +170,7 @@ class _ResultScreenState extends State<ResultScreen> {
                   //   child: Text('Date'),
                   // ),
                 ]),
-                ...resultContrller.filteredList.asMap().entries.map((e) {
+                ...resultController.filteredList.asMap().entries.map((e) {
                   int index = e.key + 1;
                   var value = e.value;
                   return TableRow(children: [
