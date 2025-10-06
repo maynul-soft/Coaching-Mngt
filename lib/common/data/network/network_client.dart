@@ -207,7 +207,7 @@ class NetworkClient {
   }) {
     if (errorMessage != null) {
       _logger.e(
-        ''
+        '+++++++Post request log+++++++++'
         'Url: $url\n'
         'Status code: $statusCode\n'
         'Error Message: $errorMessage',

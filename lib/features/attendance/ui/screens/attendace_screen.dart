@@ -17,8 +17,6 @@ class AttendanceScreen extends StatefulWidget {
 class _AttendanceScreenState extends State<AttendanceScreen> {
   AttendanceController attendanceController = Get.find<AttendanceController>();
 
-  bool isLoading = false;
-
   @override
   void initState() {
     super.initState();
@@ -26,11 +24,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   getAttendanceData() async {
-    isLoading = true;
-    setState(() {});
     await attendanceController.attendanceService();
-    isLoading = false;
-    setState(() {});
   }
 
   @override
@@ -64,7 +58,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               height: 10,
             ),
             Visibility(
-                visible: isLoading == false,
+                visible: attendanceController.isLoading== false,
                 replacement: const Center(
                   child: Padding(
                     padding: EdgeInsets.only(top: 200),
