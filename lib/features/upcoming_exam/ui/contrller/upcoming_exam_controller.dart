@@ -21,7 +21,7 @@ class UpcomingExamController extends GetxController {
     String? cache = box.get(cacheKey);
 
     if (cache != null && cache != 'null') {
-      var decodedCache = jsonDecode(cache);
+      var decodedCache = jsonDecode(cache) as List;
       upcomingExamList =
           decodedCache.map((e) => UpcomingExamModel.fromJson(e)).toList();
       update();
