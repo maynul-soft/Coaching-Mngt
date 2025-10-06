@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
@@ -63,8 +62,13 @@ class AttendanceController extends GetxController {
     return DateTime(year, month, day);
   }
 
-  Future<void> attendanceService() async {
+  Future<void> attendanceService({ bool? isSearching}) async {
     try {
+      if(isSearching != null && isSearching){
+        isLoading = true;
+        update();
+      }
+
       if (startDate == null && endDate == null) {
         startDate = DateFormat('dd-MM-yyyy')
             .format(DateTime.now().subtract(const Duration(days: 30)));
@@ -108,8 +112,12 @@ class AttendanceController extends GetxController {
         AttendanceReportModel attendanceReportModel =
             AttendanceReportModel.fromJson(response.body!);
         attendances = attendanceReportModel.attendances;
+
+        Logger().w(attendances);
+
+        update();
       }
-      isLoading =false ;
+      isLoading =false;
       update();
     } catch (e) {
       Logger().e(e.toString());

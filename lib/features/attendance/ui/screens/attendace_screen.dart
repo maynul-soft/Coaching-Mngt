@@ -57,15 +57,19 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             const SizedBox(
               height: 10,
             ),
-            Visibility(
-                visible: attendanceController.isLoading== false,
-                replacement: const Center(
-                  child: Padding(
-                    padding: EdgeInsets.only(top: 200),
-                    child: CircularProgressIndicator(),
-                  ),
-                ),
-                child: buildTableSection())
+            GetBuilder<AttendanceController>(
+              builder: (controller) {
+                return Visibility(
+                    visible: controller.isLoading== false,
+                    replacement: const Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 200),
+                        child: CircularProgressIndicator(),
+                      ),
+                    ),
+                    child: buildTableSection());
+              }
+            )
           ],
         ),
       )),
@@ -104,7 +108,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10))),
                 onPressed: () {
-                  getAttendanceData();
+                  attendanceController.attendanceService(isSearching: true);
                 },
                 icon: const Icon(
                   Icons.search,
