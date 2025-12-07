@@ -1,4 +1,4 @@
-package com.app.legends_chemistry
+package com.legends.chemistry
 
 import io.flutter.embedding.android.FlutterActivity
 

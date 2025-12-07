@@ -1,86 +1,73 @@
+
+
 plugins {
     id "com.android.application"
-    // START: FlutterFire Configuration
-    id 'com.google.gms.google-services'
-    // END: FlutterFire Configuration
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+    id "com.google.firebase.crashlytics"
 }
 
-// Load production signing properties from key.properties
-// This file should be placed in your 'android' directory and NOT committed to version control.
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 } else {
-    // Print a warning if key.properties is not found, as it's crucial for release builds.
-    // For debug builds, this warning can be ignored if you're not signing them with a custom key.
-    println "WARNING: 'key.properties' file not found at ${keystorePropertiesFile.absolutePath}. " +
-            "Release builds may fail if signing credentials are not provided."
+    println "WARNING: 'key.properties' file not found. Release signing may fail."
 }
 
 android {
+    namespace "com.legends.chemistry"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    defaultConfig {
+        applicationId = "com.legends.chemistry"
+        minSdk = flutter.minSdkVersion
+        targetSdk = 36
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
     signingConfigs {
         release {
-            // Check if properties are loaded before attempting to use them
-            if (keystoreProperties.containsKey('storeFile') &&
-                    keystoreProperties.containsKey('storePassword') &&
-                    keystoreProperties.containsKey('keyAlias') &&
-                    keystoreProperties.containsKey('keyPassword')) {
-
+            if (keystoreProperties.containsKey('storeFile')) {
                 storeFile file(keystoreProperties['storeFile'])
                 storePassword keystoreProperties['storePassword']
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']
             } else {
-                // You might want to throw a GradleException here for a stricter build failure
-                // if release signing credentials are absolutely mandatory.
-                println "ERROR: Missing one or more required signing properties in 'key.properties' for release build."
+                println "ERROR: Missing signing properties in key.properties"
             }
         }
     }
 
-    namespace "com.app.legends_chemistry"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
-
-    defaultConfig {
-        applicationId = "com.app.legends_chemistry"
-        minSdkVersion = flutter.minSdkVersion
-        targetSdk = 35
-        // Accessing version code and name directly from the flutter object (from pubspec.yaml)
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
-    }
-
     buildTypes {
         release {
-            // Apply the custom 'release' signing configuration
             signingConfig signingConfigs.release
-
-//            signingConfig signingConfigs.debug
-            // Enable minification and resource shrinking for production builds
-            // This reduces APK size and obfuscates code. Remember to test thoroughly
-            // as it might require ProGuard rules for reflection or dynamic code.
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
+        }
+        debug {
+            signingConfig signingConfigs.release
         }
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
         coreLibraryDesugaringEnabled true
     }
 
     kotlinOptions {
-        jvmTarget = '11'
+        jvmTarget = "17"
     }
 
     sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
+        main.java.srcDirs += "src/main/kotlin"
     }
 }
 
@@ -89,8 +76,6 @@ flutter {
 }
 
 dependencies {
-    implementation 'com.google.firebase:firebase-messaging:23.4.1'
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    implementation "com.google.firebase:firebase-messaging:23.4.1"
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5"
 }
-
-apply plugin: 'com.google.gms.google-services'

@@ -45,5 +45,5 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 android/key.properties
-my-release-key.jks
+signIn-keystore.jks
 lib/firebase_options.dart

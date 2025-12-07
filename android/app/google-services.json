@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "293751551643",
-    "project_id": "slms-d32c0",
-    "storage_bucket": "slms-d32c0.firebasestorage.app"
+    "project_number": "258696160816",
+    "project_id": "legendstalks-729b4",
+    "storage_bucket": "legendstalks-729b4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:293751551643:android:d0ab549cb9de46538c783e",
+        "mobilesdk_app_id": "1:258696160816:android:ee1b367939c229071aaff5",
         "android_client_info": {
-          "package_name": "com.app.legends_chemistry"
+          "package_name": "com.legends.chemistry"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDFopJNP2mGX1Za63IY5-qnv6WLPxFCwgY"
+          "current_key": "AIzaSyB6JJ9E38dkD5o68wVZeTqKFUgwKv4J5qs"
         }
       ],
       "services": {

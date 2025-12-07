@@ -50,19 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDFopJNP2mGX1Za63IY5-qnv6WLPxFCwgY',
-    appId: '1:293751551643:android:d0ab549cb9de46538c783e',
-    messagingSenderId: '293751551643',
-    projectId: 'slms-d32c0',
-    storageBucket: 'slms-d32c0.firebasestorage.app',
+    apiKey: 'AIzaSyB6JJ9E38dkD5o68wVZeTqKFUgwKv4J5qs',
+    appId: '1:258696160816:android:ee1b367939c229071aaff5',
+    messagingSenderId: '258696160816',
+    projectId: 'legendstalks-729b4',
+    storageBucket: 'legendstalks-729b4.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAnBXoXXGLmlaGtCCABRmBONZlFw6JeZEw',
-    appId: '1:293751551643:ios:f96f7877c51b16da8c783e',
-    messagingSenderId: '293751551643',
-    projectId: 'slms-d32c0',
-    storageBucket: 'slms-d32c0.firebasestorage.app',
+    apiKey: 'AIzaSyBObFeZ-_pUPwEmrYr9LPwyn-wRMNLAwws',
+    appId: '1:258696160816:ios:c6bf61f3d4bb78641aaff5',
+    messagingSenderId: '258696160816',
+    projectId: 'legendstalks-729b4',
+    storageBucket: 'legendstalks-729b4.firebasestorage.app',
     iosBundleId: 'com.example.lms.RunnerTests',
   );
+
 }
