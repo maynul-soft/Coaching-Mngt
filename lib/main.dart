@@ -3,8 +3,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:lms/app/firebase_messaging/fcm.dart';
-import 'package:lms/app/services/hive_services.dart';
+import 'package:chemistry/app/firebase_messaging/fcm.dart';
+import 'package:chemistry/app/services/hive_services.dart';
 import 'app/app.dart';
 import 'firebase_options.dart';
 

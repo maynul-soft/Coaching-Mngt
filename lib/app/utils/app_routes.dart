@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:lms/features/auth/ui/screens/login_screen.dart';
-import 'package:lms/features/comming_soon_screen.dart';
-import 'package:lms/features/exam_list/ui/screens/exam_list_screen.dart';
-import 'package:lms/features/home/ui/screens/home_screen.dart';
-import 'package:lms/features/notification/ui/screens/notification_screen.dart';
-import 'package:lms/features/result/ui/screens/result_screen.dart';
-import 'package:lms/features/upcoming_exam/ui/screens/upcoming_exam_screen.dart';
+import 'package:chemistry/features/auth/ui/screens/login_screen.dart';
+import 'package:chemistry/features/comming_soon_screen.dart';
+import 'package:chemistry/features/exam_list/ui/screens/exam_list_screen.dart';
+import 'package:chemistry/features/home/ui/screens/home_screen.dart';
+import 'package:chemistry/features/notification/ui/screens/notification_screen.dart';
+import 'package:chemistry/features/result/ui/screens/result_screen.dart';
+import 'package:chemistry/features/upcoming_exam/ui/screens/upcoming_exam_screen.dart';
 import '../../features/attendance/ui/screens/attendace_screen.dart';
 import '../../features/auth/ui/screens/splash_screen.dart';
 

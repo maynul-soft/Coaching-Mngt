@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lms/app/constants/app_text.dart';
-import 'package:lms/app/utils/app_colors.dart';
-import 'package:lms/app/utils/assets_path.dart';
-import 'package:lms/features/auth/ui/screens/login_screen.dart';
-import 'package:lms/features/home/ui/screens/home_screen.dart';
+import 'package:chemistry/app/constants/app_text.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
+import 'package:chemistry/app/utils/assets_path.dart';
+import 'package:chemistry/features/auth/ui/screens/login_screen.dart';
+import 'package:chemistry/features/home/ui/screens/home_screen.dart';
 
 import '../../../../common/controller/auth_controller.dart' show AuthController;
 
@@ -61,8 +61,9 @@ class _SplashScreenState extends State<SplashScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(AssetsPaths.appLogoPng,
-            height: 300,
+            Image.asset(
+              AssetsPaths.appLogoPng,
+              height: 300,
               width: 300,
               fit: BoxFit.cover,
             ),

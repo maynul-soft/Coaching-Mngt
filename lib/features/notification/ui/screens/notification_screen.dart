@@ -1,8 +1,8 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_messaging_platform_interface/src/remote_notification.dart' show RemoteNotification;
 import 'package:flutter/material.dart';
-import 'package:lms/app/utils/app_colors.dart';
-import 'package:lms/features/notification/data/controller/notification_controller.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
+import 'package:chemistry/features/notification/data/controller/notification_controller.dart';
 import 'package:get/get.dart';
 
 class NotificationScreen extends StatefulWidget {

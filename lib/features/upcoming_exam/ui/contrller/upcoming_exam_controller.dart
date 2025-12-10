@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:lms/app/services/hive_services.dart';
-import 'package:lms/features/upcoming_exam/data/models/upcoming_exam_model.dart';
+import 'package:chemistry/app/services/hive_services.dart';
+import 'package:chemistry/features/upcoming_exam/data/models/upcoming_exam_model.dart';
 import 'package:logger/logger.dart';
 
 import '../../../../common/controller/auth_controller.dart';

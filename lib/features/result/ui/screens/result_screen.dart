@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lms/app/constants/app_text.dart';
-import 'package:lms/app/utils/app_colors.dart';
-import 'package:lms/features/result/ui/contrller/result_controller.dart';
+import 'package:chemistry/app/constants/app_text.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
+import 'package:chemistry/features/result/ui/contrller/result_controller.dart';
 
 class ResultScreen extends StatefulWidget {
   const ResultScreen({super.key});

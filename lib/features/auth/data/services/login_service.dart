@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:lms/app/app.dart';
-import 'package:lms/app/utils/app_colors.dart';
+import 'package:chemistry/app/app.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
 
-import 'package:lms/features/home/ui/screens/home_screen.dart';
+import 'package:chemistry/features/home/ui/screens/home_screen.dart';
 import 'package:logger/logger.dart';
 
 import '../../../../common/controller/auth_controller.dart';

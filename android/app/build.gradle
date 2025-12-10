@@ -51,9 +51,6 @@ android {
                     'proguard-android-optimize.txt'),
                     'proguard-rules.pro'
         }
-        debug {
-            signingConfig signingConfigs.release
-        }
     }
 
     compileOptions {

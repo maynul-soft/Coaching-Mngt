@@ -1,11 +1,11 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:lms/app/app.dart';
-import 'package:lms/common/controller/auth_controller.dart';
-import 'package:lms/features/home/ui/screens/home_screen.dart';
-import 'package:lms/features/notification/data/controller/notification_controller.dart';
-import 'package:lms/features/notification/ui/screens/notification_screen.dart';
+import 'package:chemistry/app/app.dart';
+import 'package:chemistry/common/controller/auth_controller.dart';
+import 'package:chemistry/features/home/ui/screens/home_screen.dart';
+import 'package:chemistry/features/notification/data/controller/notification_controller.dart';
+import 'package:chemistry/features/notification/ui/screens/notification_screen.dart';
 import 'package:logger/logger.dart';
 
 class Fcm {

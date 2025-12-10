@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lms/app/customTheme/text_field_theme.dart';
-import 'package:lms/app/utils/app_colors.dart';
+import 'package:chemistry/app/customTheme/text_field_theme.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
 import '../customTheme/elevated_button_theme_settings.dart';
 
 class AppTheme {

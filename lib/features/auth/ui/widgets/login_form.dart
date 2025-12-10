@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lms/app/constants/app_text.dart';
-import 'package:lms/features/auth/data/services/login_service.dart';
+import 'package:chemistry/app/constants/app_text.dart';
+import 'package:chemistry/features/auth/data/services/login_service.dart';
 import '../../../../common/widgets/input_field.dart';
 
 class LoginFrom extends StatefulWidget {

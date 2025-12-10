@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lms/app/constants/app_text.dart';
-import 'package:lms/app/utils/app_colors.dart';
-import 'package:lms/features/auth/ui/widgets/login_form.dart';
+import 'package:chemistry/app/constants/app_text.dart';
+import 'package:chemistry/app/utils/app_colors.dart';
+import 'package:chemistry/features/auth/ui/widgets/login_form.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
