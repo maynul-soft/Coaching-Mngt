@@ -1,16 +1,41 @@
-# lms
+# 📘 Coaching Management App (Coaching-Mngt)
 
-A new Flutter project.
+**Coaching-Mngt** is a cross-platform Coaching Management application developed using **Flutter**.  
+The app is designed to help coaching centers manage students, classes, and basic academic activities efficiently.
 
-## Getting Started
+This project is developed as a **portfolio project** to demonstrate real-world Flutter application architecture, UI implementation, and multi-platform support.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 🚀 Key Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- 📚 Coaching / Class information management  
+- 👨‍🎓 Student activity tracking  
+- 👨‍👩‍👧 Guardian / Admin level access (concept based)  
+- 📱 Cross-platform support (Android, iOS, Windows)  
+- 🎯 Clean UI with Flutter widgets  
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** Flutter  
+- **Language:** Dart  
+- **Architecture:** Widget-based UI structure  
+- **Platforms:** Android, iOS, Windows  
+- **Tools:** Android Studio / VS Code  
+
+---
+
+## 📂 Project Structure
+
+```text
+Coaching-Mngt/
+│
+├── android/        # Android specific configuration
+├── ios/            # iOS specific configuration
+├── windows/        # Windows desktop support
+├── lib/            # Main application source code
+├── assets/         # Images, fonts, and static resources
+├── pubspec.yaml    # Project dependencies and configurations
+└── README.md       # Project documentation
